@@ -1,2 +1,2 @@
-riptide-lib >= 0.10, < 0.11
+riptide-lib >= 0.11, < 0.12
 -r requirements_base.txt
