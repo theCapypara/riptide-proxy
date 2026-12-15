@@ -11,6 +11,7 @@ from riptide.config.document.config import Config
 from riptide.config.loader import load_projects
 from riptide.engine.abstract import AbstractEngine
 from riptide.plugin.loader import load_plugins
+
 from riptide_proxy import LOGGER_NAME
 from riptide_proxy.abstract_plugin import ProxyServerPlugin
 from riptide_proxy.project_loader import RuntimeStorage
@@ -24,7 +25,7 @@ RIPTIDE_MISSION_CONTROL_SUBDOMAIN = "control"
 RIPTIDE_PROFILING_SUBDOMAIN = "sys--dbg--profile"
 
 
-def load_plugin_routes(system_config: Config, engine: AbstractEngine, https_port, storage: RuntimeStorage):
+def load_plugin_routes(system_config: Config, engine: AbstractEngine, https_port, storage: RuntimeStorage):  # noqa: ARG001
     routes = []
 
     # Riptide Plugin routes
