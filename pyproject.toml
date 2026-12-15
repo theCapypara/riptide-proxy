@@ -27,7 +27,7 @@ dependencies = [
     "tornado >= 6.5",
     "Click >= 8.2",
     "python-prctl >= 1.8.1; sys_platform == 'linux'",
-    "cryptography >= 51.0",
+    "cryptography >= 50.0",
 ]
 
 [project.urls]
