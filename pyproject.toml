@@ -27,7 +27,7 @@ dependencies = [
     "tornado >= 6.5",
     "Click >= 8.2",
     "python-prctl >= 1.8.1; sys_platform == 'linux'",
-    "cryptography >= 51.0" # TODO - used to be certauth; not changed in code yet!
+    "cryptography >= 51.0",
 ]
 
 [project.optional-dependencies]
@@ -56,7 +56,6 @@ check_untyped_defs = true
 [[tool.mypy.overrides]]
 module = [
     "guppy",
-    "certauth.certauth",
     "prctl",
 ]
 ignore_missing_imports = true

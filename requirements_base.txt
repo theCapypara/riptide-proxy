@@ -1,7 +1,7 @@
 tornado==6.6.2
 Click==8.5.1
 python-prctl==1.8.1; sys_platform == 'linux'
-cryptography==51.0.1 # TODO - used to be certauth; not changed in code yet!
+cryptography==51.0.1
 guppy3==3.2.0
 ruff
 mypy

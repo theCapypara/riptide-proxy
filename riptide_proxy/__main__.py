@@ -92,7 +92,10 @@ def main(user, loglevel, version=False):
         # Load SSL
         ssl_options = None
         if system_config["proxy"]["ports"]["https"]:
-            pem_file = create_keys(temp_dir, system_config["proxy"]["url"])
+            try:
+                pem_file = create_keys(temp_dir, system_config["proxy"]["url"])
+            except (ValueError, OSError) as e:
+                raise ClickException(f"Failed to set up the SSL certificate: {e}") from e
             ssl_options = {
                 "certfile": pem_file,
                 "keyfile": pem_file,
