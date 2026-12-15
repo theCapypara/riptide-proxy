@@ -30,9 +30,6 @@ dependencies = [
     "cryptography >= 51.0",
 ]
 
-[project.optional-dependencies]
-profiling = ["guppy3 >= 3.0.9"]
-
 [project.urls]
 Repository = "https://github.com/theCapypara/riptide-proxy"
 Documentation = "https://riptide-docs.readthedocs.io"
