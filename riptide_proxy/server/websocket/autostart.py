@@ -64,10 +64,10 @@ class AutostartHandler(websocket.WebSocketHandler):
         self.engine: AbstractEngine = engine
         self.runtime_storage: RuntimeStorage = runtime_storage
 
-    def check_origin(self, origin):
+    def check_origin(self, origin):  # noqa: ARG002
         return True
 
-    def open(self, *args: str, **kwargs: str) -> Awaitable[None] | None:
+    def open(self, *args: str, **kwargs: str) -> Awaitable[None] | None:  # noqa: ARG002
         logger.debug(f"Autostart WS: Connection from {self.request.remote_ip}. Waiting for project name...")
         return None
 

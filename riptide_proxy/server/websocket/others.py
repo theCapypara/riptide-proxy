@@ -7,11 +7,12 @@ if TYPE_CHECKING:
     from riptide.config.document.config import Config
     from riptide.config.document.project import Project
     from riptide.engine.abstract import AbstractEngine
+from tornado import httpclient, ioloop, websocket
+from tornado.websocket import WebSocketClientConnection, websocket_connect
+
 from riptide_proxy import LOGGER_NAME
 from riptide_proxy.project_loader import ResolveStatus, RuntimeStorage, resolve_project
 from riptide_proxy.server.websocket import ERR_BAD_GATEWAY
-from tornado import httpclient, ioloop, websocket
-from tornado.websocket import WebSocketClientConnection, websocket_connect
 
 logger = logging.getLogger(LOGGER_NAME)
 
@@ -33,9 +34,10 @@ class ProxyWebsocketHandler(websocket.WebSocketHandler):
         self.conn: WebSocketClientConnection | None = None
         self.project: Project | None = None
 
-    async def open(self, *args, **kwargs):
+    async def open(self, *args, **kwargs):  # noqa: ARG002
         """
-        Retreive the target container or close the connection with error if not found. After that act as Websocket Proxy.
+        Retreive the target container or close the connection with error if not found. After that act as
+        websocket proxy.
 
         Source: https://github.com/tornadoweb/tornado/issues/2538
         """

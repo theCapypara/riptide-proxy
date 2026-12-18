@@ -37,6 +37,7 @@ from riptide.config.document.config import Config
 from riptide.config.document.project import Project
 from riptide.config.loader import load_projects
 from riptide.engine.abstract import AbstractEngine
+
 from riptide_proxy import (
     LOGGER_NAME,
     UPSTREAM_CONNECT_TIMEOUT,
@@ -292,7 +293,7 @@ class ProxyHttpHandler(tornado.web.RequestHandler):
             self.set_header("X-Forwarded-By", "riptide proxy")
             self.write(response.body)
 
-    async def retry_after_address_not_found_with_flushed_cache(self, project, service_name, err):
+    async def retry_after_address_not_found_with_flushed_cache(self, project, service_name, err):  # noqa: ARG002
         """Retry the request again (once!) with cleared caches."""
         if self.request.__riptide_retried:  # type: ignore
             self.pp_500(err, traceback.format_exc())
@@ -416,7 +417,7 @@ class ProxyHttpHandler(tornado.web.RequestHandler):
             base_url=self.config["url"],
         )
 
-    def pp_gateway_timeout(self, project, service_name, address):
+    def pp_gateway_timeout(self, project, service_name, address):  # noqa: ARG002
         """Inform the user of a Gateway Timeout and possible reasons for this."""
         self.set_status(504)
         self.render(

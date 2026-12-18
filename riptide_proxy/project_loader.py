@@ -12,6 +12,7 @@ from riptide.config.document.project import Project
 from riptide.config.document.service import DOMAIN_PROJECT_SERVICE_SEP
 from riptide.config.loader import load_config, load_projects
 from riptide.engine.abstract import AbstractEngine
+
 from riptide_proxy import CNT_ADRESS_CACHE_TIMEOUT, LOGGER_NAME, PROJECT_CACHE_TIMEOUT
 
 logger = logging.getLogger(LOGGER_NAME)
@@ -35,7 +36,8 @@ class RuntimeStorage:
         self.projects_mapping = projects_mapping
         # A cache of projects. Contains a mapping (project file path) => [project object, age]
         self.project_cache = project_cache
-        # A cache of ip addresses for services. Contains a mapping (project_name + "__" + service_name) => [address, age]
+        # A cache of ip addresses for services. Contains a mapping:
+        # (project_name + "__" + service_name) => [address, age]
         self.ip_cache = ip_cache
         self.engine = engine
         self.use_compression = use_compression

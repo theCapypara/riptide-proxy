@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-from importlib.util import find_spec
 
 import tornado.httpserver
 import tornado.ioloop
@@ -11,6 +10,7 @@ from riptide.config.document.config import Config
 from riptide.config.loader import load_projects
 from riptide.engine.abstract import AbstractEngine
 from riptide.plugin.loader import load_plugins
+
 from riptide_proxy import LOGGER_NAME
 from riptide_proxy.abstract_plugin import ProxyServerPlugin
 from riptide_proxy.project_loader import RuntimeStorage
@@ -21,10 +21,9 @@ from riptide_proxy.server.websocket.others import ProxyWebsocketHandler
 
 logger = logging.getLogger(LOGGER_NAME)
 RIPTIDE_MISSION_CONTROL_SUBDOMAIN = "control"
-RIPTIDE_PROFILING_SUBDOMAIN = "sys--dbg--profile"
 
 
-def load_plugin_routes(system_config: Config, engine: AbstractEngine, https_port, storage: RuntimeStorage):
+def load_plugin_routes(system_config: Config, engine: AbstractEngine, https_port, storage: RuntimeStorage):  # noqa: ARG001
     routes = []
 
     # Riptide Plugin routes
@@ -32,21 +31,6 @@ def load_plugin_routes(system_config: Config, engine: AbstractEngine, https_port
         if isinstance(plugin, ProxyServerPlugin):
             routes += plugin.get_routes(system_config, storage)
 
-    # Profiling
-    guppy_spec = find_spec("guppy")
-    if guppy_spec is not None:
-        from riptide_proxy.profiling import get_profiling_route
-
-        start_https_msg = ""
-        if https_port:
-            start_https_msg = f"\n    https://{RIPTIDE_PROFILING_SUBDOMAIN}.{system_config['proxy']['url']}:{system_config['proxy']['ports']['https']:d}"
-
-        logger.info(
-            f"Profiling extension guppy installed. Available at:\n"
-            f"    http://{RIPTIDE_PROFILING_SUBDOMAIN}.{system_config['proxy']['url']}:{system_config['proxy']['ports']['http']:d}{start_https_msg}"
-        )
-
-        routes += get_profiling_route(f"{RIPTIDE_PROFILING_SUBDOMAIN}.{system_config['proxy']['url']}")
     return routes
 
 
